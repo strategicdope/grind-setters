@@ -382,6 +382,93 @@ body.modal-open { overflow: hidden; }
 .site-footer__name { font-stretch: 72%; font-weight: 900; font-size: 20px; letter-spacing: 0.04em; color: var(--paper); text-transform: uppercase; }
 
 /* =========================================================
+   SHOP (/shop/)
+   ========================================================= */
+.shop-hero {
+  background: var(--ink); position: relative;
+  border-bottom: 1px solid var(--line-gold);
+}
+.shop-hero__body { padding-top: 56px; padding-bottom: 104px; display: flex; flex-direction: column; gap: 28px; }
+.shop-hero__title { font-stretch: 66%; font-size: clamp(72px, 10vw, 148px); line-height: 0.84; }
+.shop-hero__title span { color: var(--gold); }
+.shop-hero__lede { margin: 0; font-size: 21px; line-height: 1.6; color: var(--text-soft); max-width: 560px; }
+
+.shop { display: flex; flex-direction: column; gap: 48px; }
+.downloads { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px; }
+.dl { display: flex; flex-direction: column; gap: 14px; }
+.dl__cover { display: block; background: var(--ink); }
+.dl__cover img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; transition: opacity .15s; }
+.dl__cover:hover img { opacity: 0.9; }
+.dl .product__type { margin-top: 10px; }
+.dl__hook { margin: 0; font-family: var(--font-serif); font-style: italic; font-size: 20px; line-height: 1.35; color: var(--ink); }
+.dl__facts {
+  margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px;
+  font-weight: 600; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-on-paper);
+}
+.dl__facts li { border: 1px solid rgba(11,11,12,0.25); padding: 7px 10px; }
+.dl__buy {
+  margin-top: auto; padding-top: 18px; border-top: 1px solid rgba(11,11,12,0.2);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.dl__price { font-weight: 900; font-stretch: 70%; font-size: 48px; line-height: 0.9; }
+.shop__note { margin: 0; font-size: 15px; line-height: 1.6; color: var(--text-on-paper-dim); max-width: 760px; }
+
+.shop-how { display: flex; flex-direction: column; gap: 48px; }
+.shop-how__title { font-stretch: 70%; font-size: clamp(48px, 6vw, 84px); line-height: 0.9; }
+.shop-steps { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 40px; }
+.shop-steps li { border-top: 1px solid var(--line-gold); padding-top: 24px; display: flex; flex-direction: column; gap: 10px; }
+.shop-steps h3 { margin: 0; font-stretch: 72%; font-weight: 900; font-size: 30px; line-height: 1; text-transform: uppercase; }
+.shop-steps p { margin: 0; font-size: 17px; line-height: 1.55; color: var(--text-muted); }
+
+.shop-next { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.shop-next h2 { font-stretch: 70%; font-size: clamp(44px, 5vw, 76px); line-height: 0.9; }
+.shop-next p { margin: 0; font-size: 20px; line-height: 1.6; color: var(--text-on-paper); max-width: 560px; }
+
+/* ---------- Bundle upsell prompt ---------- */
+.upsell {
+  position: fixed; inset: 0; z-index: 50; background: rgba(5,5,6,0.88);
+  display: flex; align-items: center; justify-content: center; padding: 24px 16px;
+}
+.upsell[hidden] { display: none; }
+.upsell__backdrop { position: absolute; inset: 0; width: 100%; height: 100%; background: transparent; border: 0; cursor: pointer; }
+.upsell__panel {
+  position: relative; width: 100%; max-width: 760px; max-height: 100%; overflow: auto;
+  background: var(--ink-2); border-top: 6px solid var(--gold);
+  display: flex; flex-wrap: wrap;
+}
+.upsell__cover { flex: 1 1 280px; background: var(--ink-3); display: flex; align-items: center; }
+.upsell__cover img { width: 100%; height: auto; }
+.upsell__body { flex: 1 1 320px; padding: 40px 32px 32px; display: flex; flex-direction: column; gap: 18px; }
+.upsell__title { font-stretch: 70%; font-size: 52px; line-height: 0.9; }
+.upsell__title span { color: var(--gold); }
+.upsell__text { margin: 0; font-size: 17px; line-height: 1.6; color: var(--text-soft); }
+.upsell__text strong { color: var(--paper); }
+.upsell__actions { display: flex; flex-direction: column; gap: 12px; margin-top: 6px; }
+.upsell__close {
+  position: absolute; top: 12px; right: 12px; z-index: 1; width: 44px; height: 44px;
+  border: 1.5px solid var(--gold); background: rgba(11,11,12,0.8); color: var(--paper);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+
+/* ---------- Homepage: "Get the digital version" on journal cards ---------- */
+.product__digital {
+  align-self: flex-start; margin-top: auto; display: inline-flex; align-items: center; gap: 8px;
+  min-height: 44px; padding: 12px 20px; border: 1.5px solid var(--ink);
+  color: var(--ink); font-weight: 700; font-size: 15px; text-decoration: none;
+  transition: background-color .15s, color .15s;
+}
+.product__digital:hover { background: var(--ink); color: var(--paper); }
+.product__digital + .product__link { margin-top: 0; }
+
+@media (max-width: 720px) {
+  .shop-hero__body { padding-top: 32px; padding-bottom: 72px; }
+  .shop-hero__title { font-size: clamp(56px, 17vw, 80px); }
+  .upsell__cover { display: none; }
+  .upsell__body { padding: 56px 22px 24px; }
+  .upsell__title { font-size: 42px; }
+}
+
+/* =========================================================
    SMALL SCREENS
    ========================================================= */
 @media (max-width: 720px) {
