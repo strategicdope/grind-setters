@@ -247,7 +247,7 @@ body.modal-open { overflow: hidden; }
 .tools { display: flex; flex-direction: column; gap: 64px; }
 .tools .section-head h2 { font-stretch: 70%; font-size: clamp(48px, 6vw, 92px); line-height: 0.9; }
 .tools .section-head p { max-width: 420px; color: var(--text-on-paper); }
-.tools__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 56px 40px; }
+.tools__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 56px 40px; }
 .tools__group {
   grid-column: 1 / -1; display: flex; flex-direction: column; gap: 10px;
   padding-top: 32px; border-top: 1px solid var(--line-gold);
