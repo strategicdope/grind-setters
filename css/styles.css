@@ -416,7 +416,7 @@ body.modal-open { overflow: hidden; }
   margin-top: auto; padding-top: 18px; border-top: 1px solid rgba(11,11,12,0.2);
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
 }
-.dl__price { font-weight: 900; font-stretch: 70%; font-size: 48px; line-height: 0.9; }
+.dl__price { font-weight: 900; font-stretch: 75%; font-size: 32px; line-height: 1; }
 .shop__note { margin: 0; font-size: 15px; line-height: 1.6; color: var(--text-on-paper-dim); max-width: 760px; }
 
 .shop-how { display: flex; flex-direction: column; gap: 48px; }
