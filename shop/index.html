@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Source+Serif+4:ital,opsz,wght@1,8..60,400;1,8..60,500&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/styles.css?v=202612120002">
+  <link rel="stylesheet" href="../css/styles.css?v=202612120003">
 </head>
 <body>
 
@@ -33,7 +33,7 @@
   <div class="container shop-hero__body">
     <span class="eyebrow">Digital downloads</span>
     <h1 class="display shop-hero__title">The <span>shop.</span></h1>
-    <p class="shop-hero__lede">The journals, ready to type into on your computer or write on your iPad. Check out in a minute and the files land in your inbox.</p>
+    <p class="shop-hero__lede">Free worksheets and digital journals, ready to print, type into or write on your iPad. Check out in a minute and the files land in your inbox.</p>
   </div>
 </section>
 
@@ -49,6 +49,26 @@
 <section class="section--paper">
   <div class="container section-pad shop">
     <div class="downloads">
+
+      <!-- Your Deed Papers (free, Kit form 10249927) -->
+      <article class="dl" id="deed-papers">
+        <a href="#get" data-open-signup class="dl__cover dl__cover--book" aria-label="Get Your Deed Papers free">
+          <img src="../assets/img/book-your-system-not-theirs.jpg" alt="Your System, Not Theirs book cover" loading="lazy">
+        </a>
+        <span class="product__type">Free · Printable PDF</span>
+        <h2 class="product__name">Your Deed Papers</h2>
+        <p class="dl__hook">When you own something, you hold the papers.</p>
+        <p class="product__desc">The four worksheets for <em>Your System, Not Theirs</em>: My Number, My Fear, My Scale Plan and My 90-Day Production Plan. Fill them out chapter by chapter.</p>
+        <ul class="dl__facts">
+          <li>10 pages</li>
+          <li>Letter size</li>
+          <li>Free</li>
+        </ul>
+        <div class="dl__buy">
+          <span class="dl__price">Free</span>
+          <a href="#get" data-open-signup class="btn btn--gold btn--md">Get it free</a>
+        </div>
+      </article>
 
       <!-- Structure, Not Vibes ($11, Kit) -->
       <article class="dl" id="structure-not-vibes">
@@ -120,8 +140,8 @@
   <div class="container section-pad shop-how">
     <h2 class="display shop-how__title">How it works</h2>
     <ol class="shop-steps">
-      <li><span class="rule__num">01</span><h3>Pick your journal</h3><p>Hit Buy on the one you want, or take both in the bundle.</p></li>
-      <li><span class="rule__num">02</span><h3>Check out securely</h3><p>Pay by card on a secure checkout page. It takes about a minute.</p></li>
+      <li><span class="rule__num">01</span><h3>Pick your download</h3><p>Hit the button on any product to get started.</p></li>
+      <li><span class="rule__num">02</span><h3>Check out securely</h3><p>Free downloads only need your name and email. Paid journals use a secure card checkout.</p></li>
       <li><span class="rule__num">03</span><h3>Get to work</h3><p>Your files arrive by email right away, and you can download them again anytime.</p></li>
     </ol>
   </div>
@@ -149,6 +169,30 @@
   </div>
 </footer>
 
+<!-- ======================= DEED PAPERS SIGNUP (Kit form 10249927) ======================= -->
+<!-- Same Kit form as billygrahamjr.com/deed-papers/, so the same delivery email goes out. -->
+<div class="upsell signup" id="get" role="dialog" aria-modal="true" aria-labelledby="signup-title" hidden>
+  <button type="button" class="upsell__backdrop" data-close-signup aria-label="Close"></button>
+  <div class="upsell__panel">
+    <button type="button" class="upsell__close" data-close-signup aria-label="Close">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2 L14 14 M14 2 L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="upsell__cover signup__cover"><img src="../assets/img/book-your-system-not-theirs.jpg" alt=""></div>
+    <div class="upsell__body">
+      <span class="eyebrow">Free for every reader</span>
+      <h2 class="display upsell__title" id="signup-title">Where should we send <span>your papers?</span></h2>
+      <form class="signup__form" action="https://app.kit.com/forms/10249927/subscriptions" method="post">
+        <label class="signup__label" for="su-name">First name</label>
+        <input class="signup__input" id="su-name" name="fields[first_name]" type="text" autocomplete="given-name" required>
+        <label class="signup__label" for="su-email">Email</label>
+        <input class="signup__input" id="su-email" name="email_address" type="email" autocomplete="email" required>
+        <button type="submit" class="btn btn--gold btn--md signup__submit">Send me the Deed Papers</button>
+        <p class="signup__fine">You'll get the papers right away, plus the occasional email from BG. Unsubscribe anytime.</p>
+      </form>
+    </div>
+  </div>
+</div>
+
 <!-- ======================= BUNDLE UPSELL ======================= -->
 <!-- Shows when someone clicks Buy on a single journal. Without JavaScript the links go straight to Kit. -->
 <div class="upsell" id="upsell" role="dialog" aria-modal="true" aria-labelledby="upsell-title" hidden>
@@ -171,6 +215,29 @@
 </div>
 
 <script>
+// Deed Papers signup: opens from any [data-open-signup] link, or when the page loads with #get
+// (the homepage book card links to shop/#get).
+(function () {
+  var modal = document.getElementById('get');
+  if (!modal) return;
+  var opener = null;
+  function open(e) {
+    if (e) { e.preventDefault(); opener = e.currentTarget; }
+    modal.hidden = false;
+    document.body.classList.add('modal-open');
+    modal.querySelector('input').focus();
+  }
+  function close() {
+    modal.hidden = true;
+    document.body.classList.remove('modal-open');
+    if (opener) opener.focus();
+  }
+  document.querySelectorAll('[data-open-signup]').forEach(function (a) { a.addEventListener('click', open); });
+  modal.querySelectorAll('[data-close-signup]').forEach(function (b) { b.addEventListener('click', close); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) close(); });
+  if (location.hash === '#get') open();
+})();
+
 // Bundle upsell: a Buy click on a single journal opens the prompt instead of going straight to Kit.
 (function () {
   var modal = document.getElementById('upsell');

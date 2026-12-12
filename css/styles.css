@@ -10,6 +10,7 @@
   --ink-3: #1E1D1B;        /* image backdrop */
   --paper: #F3EFE6;        /* cream sections + light text */
   --paper-light: #FBF7EE;  /* "Get the digital version" button fill */
+  --deed-green: #12291E;   /* backdrop behind the Your System, Not Theirs cover */
   --gold: #C9A45C;         /* primary accent */
   --gold-hover: #E6CB8E;
   --gold-deep: #8A6A2A;    /* gold text on cream */
@@ -396,11 +397,14 @@ body.modal-open { overflow: hidden; }
 .shop-hero__lede { margin: 0; font-size: 21px; line-height: 1.6; color: var(--text-soft); max-width: 560px; }
 
 .shop { display: flex; flex-direction: column; gap: 48px; }
-.downloads { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px; }
+.downloads { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px; }
+.dl[id] { scroll-margin-top: 24px; }
 .dl { display: flex; flex-direction: column; gap: 14px; }
 .dl__cover { display: block; background: var(--ink); }
 .dl__cover img { width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; transition: opacity .15s; }
 .dl__cover:hover img { opacity: 0.9; }
+.dl__cover--book { background: var(--deed-green); aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; }
+.dl__cover--book img { width: 52%; height: auto; aspect-ratio: auto; box-shadow: 0 12px 30px rgba(0,0,0,0.4); }
 .dl .product__type { margin-top: 10px; }
 .dl__hook { margin: 0; font-family: var(--font-serif); font-style: italic; font-size: 20px; line-height: 1.35; color: var(--ink); }
 .dl__facts {
@@ -452,6 +456,19 @@ body.modal-open { overflow: hidden; }
   cursor: pointer; display: flex; align-items: center; justify-content: center;
 }
 
+/* ---------- Deed Papers signup (reuses the upsell popup) ---------- */
+.signup__cover { background: var(--deed-green); justify-content: center; padding: 36px 32px; }
+.signup__cover img { width: 100%; max-width: 220px; height: auto; }
+.signup__form { display: flex; flex-direction: column; gap: 8px; }
+.signup__label { margin-top: 6px; font-weight: 700; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-dim); }
+.signup__input {
+  min-height: 48px; padding: 12px 14px; border: 1px solid var(--line-light); background: var(--ink);
+  color: var(--paper); font-family: var(--font-sans); font-size: 16px;
+}
+.signup__input:focus { outline: none; border-color: var(--gold); }
+.signup__submit { margin-top: 14px; border: 0; }
+.signup__fine { margin: 6px 0 0; font-size: 13px; line-height: 1.5; color: var(--text-dim); }
+
 /* ---------- Homepage: "Get the digital version" on journal cards ---------- */
 .product__digital {
   align-self: flex-start; margin-top: auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -461,6 +478,7 @@ body.modal-open { overflow: hidden; }
 }
 .product__digital:hover { background: var(--gold); color: var(--ink); border-style: solid; }
 .product__digital + .product__link { margin-top: 0; }
+.product__digital svg { flex: 0 0 14px; }
 
 @media (max-width: 720px) {
   .shop-hero__body { padding-top: 32px; padding-bottom: 72px; }
