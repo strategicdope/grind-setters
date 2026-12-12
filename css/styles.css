@@ -253,6 +253,8 @@ body.modal-open { overflow: hidden; }
 }
 .tools__group .eyebrow { color: var(--gold-deep); }
 .tools__group p { margin: 0; max-width: 640px; font-size: 18px; line-height: 1.6; color: var(--text-on-paper); }
+.tools__group a { color: var(--gold-deep); font-weight: 700; text-underline-offset: 3px; }
+.tools__group a:hover { color: var(--ink); }
 .product { display: flex; flex-direction: column; gap: 14px; }
 .product__cover { height: 380px; display: flex; align-items: flex-end; }
 .product__cover img {
