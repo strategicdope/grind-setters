@@ -9,6 +9,7 @@
   --ink-2: #141413;        /* foreman panel */
   --ink-3: #1E1D1B;        /* image backdrop */
   --paper: #F3EFE6;        /* cream sections + light text */
+  --paper-light: #FBF7EE;  /* "Get the digital version" button fill */
   --gold: #C9A45C;         /* primary accent */
   --gold-hover: #E6CB8E;
   --gold-deep: #8A6A2A;    /* gold text on cream */
@@ -128,6 +129,7 @@ a:hover { color: var(--gold-hover); }
 }
 .site-nav a { color: var(--text-nav); text-decoration: none; }
 .site-nav a:hover { color: var(--gold-hover); }
+.site-nav a[aria-current="page"] { color: var(--gold); }
 .site-nav .btn { color: var(--ink); font-weight: 700; padding: 13px 22px; }
 .site-nav .btn:hover { color: var(--ink); }
 
@@ -452,12 +454,12 @@ body.modal-open { overflow: hidden; }
 
 /* ---------- Homepage: "Get the digital version" on journal cards ---------- */
 .product__digital {
-  align-self: flex-start; margin-top: auto; display: inline-flex; align-items: center; gap: 8px;
-  min-height: 44px; padding: 12px 20px; border: 1.5px solid var(--ink);
-  color: var(--ink); font-weight: 700; font-size: 15px; text-decoration: none;
+  align-self: flex-start; margin-top: auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 40px; padding: 8px 14px; border: 1px dashed var(--gold); background: var(--paper-light);
+  color: var(--gold-deep); font-weight: 700; font-size: 12px; letter-spacing: 0.06em; text-decoration: none;
   transition: background-color .15s, color .15s;
 }
-.product__digital:hover { background: var(--ink); color: var(--paper); }
+.product__digital:hover { background: var(--gold); color: var(--ink); border-style: solid; }
 .product__digital + .product__link { margin-top: 0; }
 
 @media (max-width: 720px) {
@@ -476,9 +478,24 @@ body.modal-open { overflow: hidden; }
   .site-header { padding-top: 20px; padding-bottom: 20px; flex-wrap: nowrap; }
   .brand { font-size: 20px; gap: 10px; }
   .brand img { width: 34px; }
-  .site-nav { gap: 18px; }
-  .site-nav a:not(.btn) { display: none; }
+  .site-header { gap: 12px; }
+  .site-nav { gap: 14px; flex-wrap: nowrap; }
+  .brand { white-space: nowrap; }
+  .site-nav a:not(.btn):not(.site-nav__shop) { display: none; }
   .site-nav .btn { padding: 11px 16px; font-size: 14px; white-space: nowrap; }
+  @media (max-width: 420px) {
+    .site-header { padding-left: 16px; padding-right: 16px; }
+    .brand { font-size: 17px; gap: 8px; }
+    .brand img { width: 28px; }
+    .site-nav .btn { padding: 10px 12px; font-size: 13px; }
+  }
+  @media (max-width: 380px) {
+    .site-header { gap: 8px; }
+    .site-nav { gap: 10px; }
+    .brand { font-size: 15px; gap: 6px; }
+    .brand img { width: 24px; }
+    .site-nav .btn { padding: 10px 10px; font-size: 12px; }
+  }
 
   /* Hero: BG shown clearly in a video band at the top, text below it */
   .hero { background: var(--ink); }
