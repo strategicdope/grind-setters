@@ -11,6 +11,7 @@
   --paper: #F3EFE6;        /* cream sections + light text */
   --paper-light: #FBF7EE;  /* "Get the digital version" button fill */
   --deed-green: #12291E;   /* backdrop behind the Your System, Not Theirs cover */
+  --youtube-red: #FF0000;  /* YouTube play icon */
   --gold: #C9A45C;         /* primary accent */
   --gold-hover: #E6CB8E;
   --gold-deep: #8A6A2A;    /* gold text on cream */
@@ -253,8 +254,12 @@ body.modal-open { overflow: hidden; }
 }
 .tools__group .eyebrow { color: var(--gold-deep); }
 .tools__group p { margin: 0; max-width: 640px; font-size: 18px; line-height: 1.6; color: var(--text-on-paper); }
-.tools__group a { color: var(--gold-deep); font-weight: 700; text-underline-offset: 3px; }
-.tools__group a:hover { color: var(--ink); }
+.tools__group .yt-link {
+  display: inline-flex; align-items: center; gap: 6px; vertical-align: -2px;
+  color: var(--ink); font-weight: 700; text-decoration: none;
+}
+.tools__group .yt-link:hover { color: var(--gold-deep); }
+.yt-link__bg { fill: var(--youtube-red); }
 .product { display: flex; flex-direction: column; gap: 14px; }
 .product__cover { height: 380px; display: flex; align-items: flex-end; }
 .product__cover img {
