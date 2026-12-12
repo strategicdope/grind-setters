@@ -142,7 +142,7 @@ a:hover { color: var(--gold-hover); }
 }
 .hero__title {
   font-stretch: 66%; font-size: clamp(80px, 11vw, 168px);
-  line-height: 0.84; letter-spacing: -0.005em; max-width: 900px;
+  line-height: 0.84; letter-spacing: -0.005em; word-spacing: 0.14em; max-width: 900px;
 }
 .hero__title span { color: var(--gold); }
 .hero__lede { margin: 0; font-size: 21px; line-height: 1.6; color: var(--text-soft); max-width: 520px; }
@@ -405,7 +405,7 @@ body.modal-open { overflow: hidden; }
   border-bottom: 1px solid var(--line-gold);
 }
 .shop-hero__body { padding-top: 56px; padding-bottom: 104px; display: flex; flex-direction: column; gap: 28px; }
-.shop-hero__title { font-stretch: 66%; font-size: clamp(72px, 10vw, 148px); line-height: 0.84; }
+.shop-hero__title { font-stretch: 66%; font-size: clamp(72px, 10vw, 148px); line-height: 0.84; word-spacing: 0.14em; }
 .shop-hero__title span { color: var(--gold); }
 .shop-hero__lede { margin: 0; font-size: 21px; line-height: 1.6; color: var(--text-soft); max-width: 560px; }
 
