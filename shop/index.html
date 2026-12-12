@@ -239,23 +239,27 @@
 })();
 
 // Bundle upsell: a Buy click on a single journal opens the prompt instead of going straight to Kit.
+// It also opens on load when the address ends in #buy-<slug> (the homepage "Get the digital version"
+// buttons link to shop/#buy-structure-not-vibes and shop/#buy-numbers-not-noise).
 (function () {
   var modal = document.getElementById('upsell');
   if (!modal) return;
   var names = { 'structure-not-vibes': 'Structure, Not Vibes', 'numbers-not-noise': 'Numbers, Not Noise' };
   var single = modal.querySelector('[data-upsell-single]');
   var opener = null;
-  function open(e) {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
-    e.preventDefault();
-    opener = e.currentTarget;
-    var slug = opener.getAttribute('data-upsell');
+  function show(slug, href) {
     var other = slug === 'structure-not-vibes' ? 'numbers-not-noise' : 'structure-not-vibes';
-    single.href = opener.href;
+    single.href = href;
     modal.querySelector('[data-upsell-other]').textContent = names[other];
     modal.hidden = false;
     document.body.classList.add('modal-open');
     modal.querySelector('.upsell__yes').focus();
+  }
+  function open(e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+    e.preventDefault();
+    opener = e.currentTarget;
+    show(opener.getAttribute('data-upsell'), opener.href);
   }
   function close() {
     modal.hidden = true;
@@ -265,6 +269,14 @@
   document.querySelectorAll('[data-upsell]').forEach(function (a) { a.addEventListener('click', open); });
   modal.querySelectorAll('[data-close-upsell]').forEach(function (b) { b.addEventListener('click', close); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) close(); });
+  var m = location.hash.match(/^#buy-(structure-not-vibes|numbers-not-noise)$/);
+  if (m) {
+    var card = document.getElementById(m[1]);
+    if (card) card.scrollIntoView();
+    var btn = card && card.querySelector('.btn[data-upsell]');
+    opener = btn;
+    show(m[1], btn ? btn.href : 'https://billy-graham-jr.kit.com/products/' + m[1]);
+  }
 })();
 </script>
 
