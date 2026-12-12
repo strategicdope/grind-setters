@@ -246,7 +246,7 @@ body.modal-open { overflow: hidden; }
 .tools { display: flex; flex-direction: column; gap: 64px; }
 .tools .section-head h2 { font-stretch: 70%; font-size: clamp(48px, 6vw, 92px); line-height: 0.9; }
 .tools .section-head p { max-width: 420px; color: var(--text-on-paper); }
-.tools__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 48px; }
+.tools__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 40px; }
 .product { display: flex; flex-direction: column; gap: 14px; }
 .product__cover { height: 380px; display: flex; align-items: flex-end; }
 .product__cover img {
