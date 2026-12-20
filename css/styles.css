@@ -383,6 +383,7 @@ body.modal-open { overflow: hidden; }
   font-weight: 700; font-size: 16px; padding: 16px 24px; min-height: 52px;
 }
 .btn--ghost:hover { border-color: var(--gold); color: var(--gold-hover); }
+.btn--soon, .btn--soon:hover { cursor: default; border-style: dashed; border-color: rgba(243,239,230,0.3); color: var(--text-soft); }
 
 /* =========================================================
    FOOTER
