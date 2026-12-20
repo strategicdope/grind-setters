@@ -528,6 +528,12 @@ body.modal-open { overflow: hidden; }
     .brand img { width: 24px; }
     .site-nav .btn { padding: 10px 10px; font-size: 12px; }
   }
+  /* Smallest phones: the Join button just says "Join" so it doesn't run into the brand name */
+  .brand { flex-shrink: 0; }
+  @media (max-width: 360px) {
+    .site-nav__long { display: none; }
+    .site-nav .btn { padding: 10px 14px; }
+  }
 
   /* Hero: BG shown clearly in a video band at the top, text below it */
   .hero { background: var(--ink); }
