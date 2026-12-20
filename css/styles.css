@@ -553,3 +553,27 @@ body.modal-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+
+/* =========================================================
+   LAUNCH BAR (slim strip above the header on every page)
+   ========================================================= */
+.announce {
+  display: block; position: relative; z-index: 2;
+  padding: 10px var(--gutter);
+  background: var(--ink); border-bottom: 1px solid var(--line-gold);
+  color: var(--text-soft); text-decoration: none; text-align: center;
+  font-size: 14px; font-weight: 500; letter-spacing: 0.02em; line-height: 1.4;
+}
+.announce:hover { color: var(--paper); }
+.announce b { color: var(--gold); font-weight: 700; }
+.announce__dot { color: var(--gold); margin: 0 8px; }
+.announce__cta { color: var(--gold); font-weight: 700; white-space: nowrap; }
+.announce:hover .announce__cta { color: var(--gold-hover); text-decoration: underline; text-underline-offset: 3px; }
+.announce__short { display: none; }
+@media (max-width: 720px) {
+  .announce { font-size: 13px; padding: 9px 16px; }
+  .announce__long { display: none; }
+  .announce__short { display: inline; }
+  .announce__dot { margin: 0 5px; }
+}
