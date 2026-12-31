@@ -38,7 +38,7 @@ assets/video/     hero-loop.mp4 (muted background), watch-bg.mp4 (Watch BG popup
 - Share preview: `assets/img/share-card.jpg` (1200x630) is the image Facebook, texts and X show for links to the site, set by the `og:` tags in each page's head.
 - After changing `css/styles.css` or `js/main.js`, bump the `?v=` number on their links in `index.html` so browsers fetch the new file instead of a cached copy.
 
-## Waiting list (joining closed until March 1, 2027)
+## Waiting list (joining closed until March 14, 2027)
 
 - The membership card in `index.html` shows a signup form (Kit form 10413705, "Grind Setters Waiting List") instead of the Join button. Kit sends people to `waitlist/thanks/`.
 - To reopen: unarchive the "Grind Setters Membership" paywall in Circle, revert the waiting list change, and bump the `styles.css?v=` stamp on every page.
