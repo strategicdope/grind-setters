@@ -20,14 +20,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=Source+Serif+4:ital,opsz,wght@1,8..60,400;1,8..60,500&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=202612200200">
+  <link rel="stylesheet" href="css/styles.css?v=202612312200">
 </head>
 <body>
 
-<!-- ======================= LAUNCH BAR (change after Feb 1, 2027; take down after Apr 4, 2027) ======================= -->
+<!-- ======================= LAUNCH BAR (waiting list: joining is closed until March 14, 2027; drop the Hold the Deed part after Feb 1, 2027) ======================= -->
 <a href="#join" class="announce">
-  <span class="announce__long">Hold the Deed opens <b>February 1st</b> <span class="announce__dot" aria-hidden="true">·</span> Next 90-Day Sprint starts <b>April 4th</b> <span class="announce__dot" aria-hidden="true">·</span> <span class="announce__cta">Join Grind Setters <span aria-hidden="true">→</span></span></span>
-  <span class="announce__short">Hold the Deed <b>Feb 1</b> <span class="announce__dot" aria-hidden="true">·</span> Sprint <b>Apr 4</b> <span class="announce__dot" aria-hidden="true">·</span> <span class="announce__cta">Join <span aria-hidden="true">→</span></span></span>
+  <span class="announce__long">Hold the Deed opens <b>February 1st</b> <span class="announce__dot" aria-hidden="true">·</span> Membership opens <b>March 14th</b> <span class="announce__dot" aria-hidden="true">·</span> Next 90-Day Sprint starts <b>April 4th</b> <span class="announce__dot" aria-hidden="true">·</span> <span class="announce__cta">Join the waiting list <span aria-hidden="true">→</span></span></span>
+  <span class="announce__short">Membership opens <b>March 14</b> <span class="announce__dot" aria-hidden="true">·</span> <span class="announce__cta">Get on the list <span aria-hidden="true">→</span></span></span>
 </a>
 
 <!-- ======================= HERO ======================= -->
@@ -48,7 +48,7 @@
       <a href="#tools">Tools</a>
       <a href="#foreman">About BG</a>
       <a href="shop/" class="site-nav__shop">Shop</a>
-      <a href="#join" class="btn btn--gold">Join<span class="site-nav__long">&nbsp;Grind Setters</span></a>
+      <a href="#join" class="btn btn--gold">Join<span class="site-nav__long">&nbsp;waiting list</span></a>
     </nav>
   </header>
 
@@ -260,9 +260,9 @@
 <section id="join" class="section--ink">
   <div class="container join">
     <div class="join__pitch">
-      <span class="stamp">APPROVED</span>
-      <h2 class="display">Your permit is approved.</h2>
-      <p class="serif-italic">Every day you wait is another day of rent paid on someone else's dream.</p>
+      <span class="stamp">WAITING LIST</span>
+      <h2 class="display">Permits open March 14th.</h2>
+      <p class="serif-italic">Joining is closed for now. Get on the list and I'll email you when the doors open.</p>
     </div>
 
     <div class="join__offers">
@@ -306,8 +306,19 @@
           <span class="bill__total-label">Total</span>
           <span class="bill__price">$600<small> / year</small></span>
         </div>
-        <!-- Circle paywall: Grind Setters Membership ($600/yr) -> Foundation access group -->
-        <a href="https://grindsetters.circle.so/checkout/grind-setters-membership" class="btn btn--gold">Join Grind Setters</a>
+        <!-- Joining is closed until March 14, 2027. To reopen, swap this whole form for:
+             <a href="https://grindsetters.circle.so/checkout/grind-setters-membership" class="btn btn--gold">Join Grind Setters</a>
+             (Circle paywall: Grind Setters Membership, $600/yr -> Foundation access group; unarchive it first)
+             Kit form 10413705 "Grind Setters Waiting List"; Kit sends people to /waitlist/thanks/ after signup. -->
+        <form class="signup__form waitlist" action="https://app.kit.com/forms/10413705/subscriptions" method="post">
+          <p class="waitlist__lead"><strong>Opens March 14th.</strong> Join the waiting list and I'll email you when you can get in.</p>
+          <label class="signup__label" for="wl-name">First name</label>
+          <input class="signup__input" id="wl-name" name="fields[first_name]" type="text" autocomplete="given-name" required>
+          <label class="signup__label" for="wl-email">Email</label>
+          <input class="signup__input" id="wl-email" name="email_address" type="email" autocomplete="email" required>
+          <button type="submit" class="btn btn--gold signup__submit">Join the waiting list</button>
+          <p class="signup__fine">No payment today. You'll also get the occasional email from BG. Unsubscribe anytime.</p>
+        </form>
       </div>
 
       <!-- Course only -->
@@ -334,7 +345,7 @@
             <span class="sr-only">Not included: </span><span class="no">Grind Setters community</span>
           </li>
         </ul>
-        <p class="course-only__upsell">For <strong>$303 more</strong>, the membership gets you all of it.</p>
+        <p class="course-only__upsell">The membership gets you all of it. <strong>It opens March 14th.</strong></p>
         <!-- Pre-launch: course releases Feb 1, 2027. At launch, swap this span for:
              <a href="https://grindsetters.circle.so/checkout/hold-the-deed" class="btn btn--ghost">Buy the course only</a>
              (Circle paywall: Hold the Deed, $297 one-time -> Hold the Deed (course only) access group) -->
